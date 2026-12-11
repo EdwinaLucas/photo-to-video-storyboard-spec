@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photo-to-Video Storyboard Shot Planner &amp; TIFF Preflight</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0f131a; --card: #171d27; --border: #2a3446; --text: #edf2f7; --muted: #9aa7bd; --accent: #5eead4; --warn: #fbbf24; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding: 2rem 1rem; }
+    main { max-width: 880px; margin: 0 auto; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+    .lead { color: var(--muted); margin: 0 0 1.5rem; }
+    a { color: var(--accent); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+    label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 0.25rem; }
+    input, select, button { font: inherit; padding: 0.5rem 0.65rem; border-radius: 6px; border: 1px solid var(--border); background: #0b0f15; color: var(--text); }
+    button { background: var(--accent); color: #081214; font-weight: 600; cursor: pointer; border: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+    .warn { color: var(--warn); font-size: 0.85rem; }
+    pre { background: #0b0f15; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Photo-to-Video Storyboard Shot Planner</h1>
+    <p class="lead">
+      Free image to video AI with no daily cap: start with no sign-up, keep going on a free account. Every video comes with sound and no watermark.
+      Plan shot timings, detect archival TIFF plates needing <a href="https://freeimagetovideo.ai/free/tiff-to-jpg">tiff to jpg</a> conversion, and export JSON manifests for <a href="https://freeimagetovideo.ai/">Free Image to Video</a>.
+    </p>
+    <section class="card">
+      <div class="row">
+        <label>Project Title <input id="title" value="Archival Harbor Sequence" /></label>
+        <label>Aspect Ratio
+          <select id="aspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:2</option></select>
+        </label>
+        <label>Frame Rate
+          <select id="fps"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Source Plate <input id="plate" value="plates/scan-01.tiff" /></label>
+        <label>Format
+          <select id="fmt"><option>tiff</option><option>tif</option><option>jpg</option><option>png</option><option>webp</option></select>
+        </label>
+        <label>Duration (sec) <input id="dur" type="number" min="2" max="15" value="5" /></label>
+        <label>Camera Move
+          <select id="move"><option>slow-push-in</option><option>locked-tripod</option><option>slow-pull-out</option><option>gentle-pan-left</option><option>gentle-pan-right</option><option>micro-orbit</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Motion Prompt <input id="prompt" value="Subtle natural lighting drift and gentle water movement, locked horizon." /></label>
+        <label>&nbsp;<button id="addBtn" type="button">Add Shot</button></label>
+      </div>
+      <div id="summary"></div>
+      <table><thead><tr><th>ID</th><th>Plate</th><th>Format</th><th>Sec</th><th>Move</th><th>Preflight</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+    <section class="card">
+      <strong>JSON Manifest Output</strong>
+      <pre id="out"></pre>
+    </section>
+  </main>
+  <script>
+    const shots = [
+      { id: "S01", sourcePlate: "plates/harbor-1924.tiff", sourceFormat: "tiff", durationSec: 5, cameraMove: "slow-push-in", motionIntensity: "low", motionPrompt: "Gentle water ripples near wooden pilings, steady overcast light." }
+    ];
+    function render() {
+      const fps = Number(document.getElementById("fps").value);
+      const totalSec = shots.reduce((s, x) => s + Number(x.durationSec), 0);
+      const tiffs = shots.filter(x => x.sourceFormat === "tif" || x.sourceFormat === "tiff").length;
+      document.getElementById("summary").innerHTML = `<p><strong>${shots.length} shot(s)</strong> · ${totalSec}s · ${Math.round(totalSec * fps)} frames` +
+        (tiffs ? ` · <span class="warn">${tiffs} TIFF plate(s) need <a href="https://freeimagetovideo.ai/free/tiff-to-jpg">tiff to jpg</a> conversion</span>` : "") + `</p>`;
+      document.getElementById("rows").innerHTML = shots.map(s => `<tr><td>${s.id}</td><td>${s.sourcePlate}</td><td>${s.sourceFormat.toUpperCase()}</td><td>${s.durationSec}s</td><td>${s.cameraMove}</td><td>${/tiff?/.test(s.sourceFormat) ? '<span class="warn">Convert TIFF→JPG</span>' : 'Ready'}</td></tr>`).join("");
+      document.getElementById("out").textContent = JSON.stringify({ specVersion: "1.0.0", title: document.getElementById("title").value, aspectRatio: document.getElementById("aspect").value, fps, colorSpace: "sRGB", shots }, null, 2);
+    }
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const id = "S" + String(shots.length + 1).padStart(2, "0");
+      shots.push({ id, sourcePlate: document.getElementById("plate").value || "plates/frame.jpg", sourceFormat: document.getElementById("fmt").value, durationSec: Math.min(15, Math.max(2, Number(document.getElementById("dur").value) || 5)), cameraMove: document.getElementById("move").value, motionIntensity: "low", motionPrompt: document.getElementById("prompt").value || "Subtle natural motion with preserved framing." });
+      render();
+    });
+    ["title","aspect","fps"].forEach(id => document.getElementById(id).addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "photo-to-video-storyboard-spec",
+  "version": "1.0.0",
+  "description": "Open JSON storyboard specification, shot-timing CLI validator, and archival TIFF-to-JPG preflight planner for reproducible image-to-video generation.",
+  "type": "module",
+  "bin": {
+    "storyboard-calc": "./bin/storyboard-calc.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/storyboard-calc.test.mjs",
+    "validate:example": "node bin/storyboard-calc.mjs examples/museum-archive-storyboard.json"
+  },
+  "keywords": [
+    "image-to-video",
+    "storyboard",
+    "json-schema",
+    "tiff-to-jpg",
+    "archival-photography",
+    "ai-video-workflows",
+    "agent-skills"
+  ],
+  "author": "Elena Lucas",
+  "license": "MIT",
+  "homepage": "https://freeimagetovideo.ai/free/tiff-to-jpg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EdwinaLucas/photo-to-video-storyboard-spec.git"
+  }
+}

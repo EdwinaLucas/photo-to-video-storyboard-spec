@@ -1,0 +1,57 @@
+{
+  "specVersion": "1.0.0",
+  "title": "1920s Harbor Postcard Conservation Sequence",
+  "aspectRatio": "16:9",
+  "fps": 24,
+  "colorSpace": "sRGB",
+  "shots": [
+    {
+      "id": "S01",
+      "sourcePlate": "plates/harbor-pier-1924-master.tiff",
+      "sourceFormat": "tiff",
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "durationSec": 5,
+      "cameraMove": "slow-push-in",
+      "motionIntensity": "low",
+      "motionPrompt": "Gentle water ripples near wooden pilings, distant steamship smoke drifting slowly rightward, locked natural overcast lighting.",
+      "audioCue": "soft harbor waves and distant gull calls"
+    },
+    {
+      "id": "S02",
+      "sourcePlate": "plates/dockworker-portrait-1924.tif",
+      "sourceFormat": "tif",
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "durationSec": 4,
+      "cameraMove": "locked-tripod",
+      "motionIntensity": "low",
+      "motionPrompt": "Subtle natural eye blink and slight coat collar movement in coastal breeze, facial features strictly preserved.",
+      "audioCue": "quiet coastal wind ambience"
+    },
+    {
+      "id": "S03",
+      "sourcePlate": "plates/ferry-deck-srgb.jpg",
+      "sourceFormat": "jpg",
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "durationSec": 6,
+      "cameraMove": "gentle-pan-right",
+      "motionIntensity": "medium",
+      "motionPrompt": "Smooth horizontal camera pan across vintage wooden deck railings as sunlight reflects across calm harbor water.",
+      "audioCue": "gentle timber creak and water lap"
+    },
+    {
+      "id": "S04",
+      "sourcePlate": "plates/lighthouse-dusk-srgb.jpg",
+      "sourceFormat": "jpg",
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "durationSec": 5,
+      "cameraMove": "slow-pull-out",
+      "motionIntensity": "low",
+      "motionPrompt": "Steady lantern beam rotation against twilight clouds, gentle pull-out revealing stone breakwater.",
+      "audioCue": "distant foghorn and calm evening surf"
+    }
+  ]
+}
